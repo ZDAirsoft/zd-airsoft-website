@@ -53,14 +53,6 @@ document.addEventListener("DOMContentLoaded", () => {
     menuToggle.addEventListener("click", () => {
       navMenu.classList.toggle("active");
     });
-    if (!navMenu.querySelector('a[href="leaderboards.html"]')) {
-      const leaderboardLink = document.createElement("a");
-      leaderboardLink.href = "leaderboards.html";
-      leaderboardLink.textContent = "Leaderboards";
-      const communityLink = navMenu.querySelector('a[href="community.html"]');
-      if (communityLink) communityLink.after(leaderboardLink);
-      else navMenu.append(leaderboardLink);
-    }
     navMenu.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => {
         navMenu.classList.remove("active");

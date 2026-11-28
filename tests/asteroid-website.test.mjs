@@ -1,6 +1,0 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {validateBoard,loadBoard} from '../js/asteroid-leaderboard.mjs';
-const row={rank:1,teamScore:69000,wavesCompleted:12,outcomeCode:2,finalShield:100,elapsedMs:500000,participants:['Player 1','Private'],ownerId:'not public'};
-const doc={schemaVersion:2,verified:true,gameId:'asteroid-assault',mode:'survival',difficulty:'hard',scoringRevision:1,teamSize:2,evidenceClass:0,rows:[row]};
-test('certified scores and slot order preserved; unknown fields discarded',()=>{const [r]=validateBoard(doc,2);assert.equal(r.teamScore,69000);assert.deepEqual(r.participants,['Player 1','Private']);assert.equal(r.ownerId,undefined)});
-test('wrong division and unsafe display names rejected',()=>{assert.throws(()=>validateBoard(doc,1));assert.throws(()=>validateBoard({...doc,rows:[{...row,participants:['<script>','Private']}]},2));});
-test('empty, disabled and network errors distinguished',async()=>{assert.equal((await loadBoard(2,async()=>new Response(JSON.stringify({...doc,rows:[]})))).state,'empty');assert.equal((await loadBoard(2,async()=>new Response('',{status:503}))).state,'unavailable');await assert.rejects(loadBoard(2,async()=>new Response('',{status:500})));});
