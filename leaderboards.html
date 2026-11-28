@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arcade Leaderboards | Z&amp;D Airsoft</title>
+<meta name="description" content="Z&D Airsoft Arcade Asteroid Assault Survival Hard Solo and Duo leaderboards.">
+<link rel="canonical" href="https://zdairsoft.com/leaderboards.html">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+<style>
+.aa-board{max-width:850px;margin:2rem auto;padding:1rem}
+.aa-board h1,.aa-board h2{color:#e63946;text-align:center}
+.aa-board p{text-align:center;margin:.75rem 0}
+.aa-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin:1.5rem 0}
+.aa-controls button{font:inherit;font-weight:bold;padding:.65rem 1.5rem;border:1px solid #ffd166;border-radius:5px;background:#111;color:#ffd166;cursor:pointer}
+.aa-controls button[aria-pressed=true]{background:#ffd166;color:#111}
+.aa-controls button:focus-visible{outline:2px solid white;outline-offset:3px}
+.aa-results{list-style:none;display:grid;gap:.75rem}
+.aa-row{display:grid;grid-template-columns:2.5rem minmax(0,1fr) auto;align-items:center;gap:.75rem;background:#111;border:1px solid #444;border-radius:8px;padding:1rem}
+.aa-rank,.aa-score{color:#ffd166;font-weight:bold;font-variant-numeric:tabular-nums}
+.aa-score{font-size:1.35rem}.aa-name{overflow-wrap:anywhere;font-weight:bold}.aa-details{font-size:.85rem;color:#ddd}.aa-note{font-size:.9rem;color:#ddd}
+@media(max-width:440px){.aa-row{grid-template-columns:1.5rem minmax(0,1fr) auto;padding:.65rem;gap:.4rem}.aa-score{font-size:1rem}}
+</style>
+<script defer src="js/script.js"></script>
+<script type="module" src="js/asteroid-leaderboard.mjs"></script>
+</head>
+<body>
+<header class="header"><img src="images/zd-airsoft-logo.png" alt="Z&amp;D Airsoft Logo" class="banner-logo">
+<div class="header-inner"><div class="menu-toggle">☰</div><nav class="nav" id="navMenu">
+<a href="index.html">Home</a><a href="about.html">About</a><a href="training.html">Training</a><a href="event-calendar.html">Booking</a><a href="waiver.html">Waiver</a><a href="community.html">Community</a><a href="leaderboards.html" aria-current="page">Leaderboards</a><a href="vinyl.html">Vinyl Services</a><a href="contact.html">Contact</a>
+</nav></div></header>
+<main class="aa-board">
+<h1>Arcade Leaderboards</h1><h2>Asteroid Assault</h2>
+<p>Survival &ndash; Hard</p>
+<div class="aa-controls" aria-label="Leaderboard division"><button type="button" data-size="1" aria-pressed="true">Solo</button><button type="button" data-size="2" aria-pressed="false">Duo</button></div>
+<p id="aa-status" role="status" aria-live="polite">Loading rankings&hellip;</p>
+<div class="aa-controls"><button id="aa-retry" type="button" hidden>Retry</button></div>
+<ol id="aa-results" class="aa-results" aria-label="Ranked results"></ol>
+<p class="aa-note">Launcher-certified team results. Players who are not publicly identified appear as Private.</p>
+<noscript><p>JavaScript is required to load live rankings.</p></noscript>
+</main><footer class="aa-board"><p>&copy; Z&amp;D Airsoft, LLC</p></footer>
+</body></html>
