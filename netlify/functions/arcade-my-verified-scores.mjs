@@ -1,3 +1,4 @@
+import {handleClayHistory} from './arcade-clay-breaker-service.mjs';
 /** Authenticated private signed-score history. No public reads or arbitrary profile IDs.
  * The user's Supabase JWT is validated with Supabase Auth before querying a
  * server-only, ownership-checked SQL function. Does not change rankings.
@@ -167,6 +168,11 @@ function safeReport(doc){
 }
 export async function handleMyVerifiedScores(req,env=process.env,fetcher=fetch){
   if(req.method!=='GET')return answer(405,{error:'method_not_allowed'});
+  const scope=new URL(req.url).searchParams;
+  if(scope.has('gameId')){
+    if(scope.getAll('gameId').length!==1||scope.get('gameId')!=='clay-breaker'||[...scope.keys()].some(k=>k!=='gameId'))return answer(400,{error:'invalid_request'});
+    return handleClayHistory(req,env,fetcher);
+  }
   const token=(req.headers.get('authorization')||'').match(jwtPattern)?.[1];
   if(!token)return answer(401,{error:'authentication_required'});
   const project=origin(env.SUPABASE_URL),pk=env.SUPABASE_PUBLISHABLE_KEY,sk=env.SUPABASE_SECRET_KEY;
