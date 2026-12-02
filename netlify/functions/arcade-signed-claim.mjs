@@ -1,3 +1,4 @@
+import {handleLightningClaim} from './arcade-lightning-reflex-service.mjs';
 import {handleCompactClaim} from './arcade-clay-breaker-service.mjs';
 /**
  * Z&D Arcade signed score ingress — Stage 5, fail-closed by default.
@@ -164,6 +165,7 @@ export async function handleSignedClaim(request, env=process.env, fetcher=fetch,
   try {const raw=await request.text();if(raw.length>4096)return deny(413,'request_too_large');body=JSON.parse(raw);}catch{return deny(400,'invalid_json');}
   if(!isSafeResponse(body)||Object.keys(body).sort().join(',')!=='mode,wire'||
     (body.mode!=='verify'&&body.mode!=='claim'))return deny(400,'invalid_request');
+  if(typeof body.wire==='string'&&body.wire.startsWith('zdlr1:'))return handleLightningClaim(body,jwt,env,fetcher);
   if(typeof body.wire==='string'&&body.wire.startsWith('zdc1:'))return handleCompactClaim(body,jwt,env,fetcher);
   let parsed;
   try {parsed=parseSignedWire(body.wire);}catch{return deny(422,'malformed_receipt');}

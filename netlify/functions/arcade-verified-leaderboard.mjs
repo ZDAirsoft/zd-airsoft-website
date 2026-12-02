@@ -1,3 +1,4 @@
+import {handleLightningRankings} from './arcade-lightning-reflex-service.mjs';
 import { validR2Score } from './arcade-bullseye-r2.mjs';
 import { validR3Score,r3Streak } from './arcade-bullseye-r3.mjs';
 import { silhouetteMode,validSilhouetteRankRow } from './arcade-silhouette-r1.mjs';
@@ -81,6 +82,7 @@ export async function handleVerifiedLeaderboard(req,env=process.env,fetcher=fetc
   let url;
   try{url=new URL(req.url);}catch{return answer(400,{error:'invalid_request'});}
   const params=url.searchParams;
+  if(params.get('game')==='lightning-reflex')return handleLightningRankings(params,env,fetcher);
   const silhouette=params.get('game')==='silhouette-precision'&&silhouetteMode(params.get('mode'))&&['1','2'].includes(params.get('rev'));
   const silhouetteR2=silhouette&&params.get('rev')==='2';
   const hostage=params.get('game')==='hostage-rescue'&&HOSTAGE_PUBLIC_BOARDS.includes(params.get('mode'))&&params.get('rev')==='3';
