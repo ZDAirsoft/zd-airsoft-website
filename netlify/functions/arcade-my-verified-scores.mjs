@@ -1,3 +1,4 @@
+import {handleCarnivalHistory} from './arcade-carnival-midway-service.mjs';
 import {handleLightningHistory} from './arcade-lightning-reflex-service.mjs';
 import {handleClayHistory} from './arcade-clay-breaker-service.mjs';
 /** Authenticated private signed-score history. No public reads or arbitrary profile IDs.
@@ -170,6 +171,7 @@ function safeReport(doc){
 export async function handleMyVerifiedScores(req,env=process.env,fetcher=fetch){
   if(req.method!=='GET')return answer(405,{error:'method_not_allowed'});
   const scope=new URL(req.url).searchParams;
+  if(scope.get('gameId')==='carnival-midway')return handleCarnivalHistory(req,env,fetcher);
   if(scope.get('gameId')==='lightning-reflex')return handleLightningHistory(req,env,fetcher);
   if(scope.has('gameId')){
     if(scope.getAll('gameId').length!==1||scope.get('gameId')!=='clay-breaker'||[...scope.keys()].some(k=>k!=='gameId'))return answer(400,{error:'invalid_request'});
